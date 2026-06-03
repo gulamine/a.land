@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Order Now - Amine Land</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+/* HEADER */
+
+.header{
+    background:white;
+    padding:15px 30px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    border-bottom:1px solid #ddd;
+}
+
+.logo{
+    font-size:38px;
+    font-weight:bold;
+}
+
+.logo a{
+    text-decoration:none;
+    color:black;
+}
+
+.logo span{
+    color:#67b7b5;
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+}
+
+.menu a{
+    text-decoration:none;
+    color:black;
+    font-size:17px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    color:#67b7b5;
+}
+
+.location-btn{
+    background:#efefef;
+    padding:12px 20px;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+/* MAIN */
+
+.locations-layout{
+    display:grid;
+    grid-template-columns:420px 1fr;
+    height:calc(100vh - 80px);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    background:white;
+    overflow:auto;
+    border-right:1px solid #ddd;
+}
+
+.sidebar h2{
+    font-size:48px;
+    padding:25px;
+}
+
+/* CARD */
+
+.location-card{
+    padding:25px;
+    border-top:1px solid #eee;
+}
+
+.location-card h3{
+    font-size:28px;
+    margin-bottom:12px;
+}
+
+.location-card p{
+    font-size:18px;
+    color:#666;
+    margin-bottom:10px;
+}
+
+.status{
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.card-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.order-btn{
+    background:#d62828;
+    color:white;
+    border:none;
+    padding:14px 26px;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-block;
+    transition:0.3s;
+}
+
+.order-btn:hover{
+    background:black;
+}
+
+.info-btn{
+    background:#eee;
+    border:none;
+    padding:14px 26px;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.info-btn:hover{
+    background:#67b7b5;
+    color:white;
+}
+
+/* MAP */
+
+.map-side iframe{
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.header{
+    flex-direction:column;
+    gap:15px;
+    padding:20px;
+}
+
+.logo{
+    font-size:32px;
+}
+
+.menu{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.menu a{
+    font-size:16px;
+}
+
+.location-btn{
+    display:none;
+}
+
+.locations-layout{
+    grid-template-columns:1fr;
+    height:auto;
+}
+
+.sidebar h2{
+    font-size:36px;
+}
+
+.location-card h3{
+    font-size:24px;
+}
+
+.card-buttons{
+    flex-direction:column;
+}
+
+.order-btn,
+.info-btn{
+    width:100%;
+    text-align:center;
+}
+
+.map-side{
+    height:400px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+<div class="logo">
+
+<a href="index.html">
+AMINE <span>LAND</span>
+</a>
+
+</div>
+
+<div class="menu">
+
+<a href="index.html">Home</a>
+
+<a href="wallet.html">Wallet</a>
+
+<a href="menu.html">Menu</a>
+
+<a href="orders.html">Orders</a>
+
+<a href="account.html">Account</a>
+
+</div>
+
+<div class="location-btn">
+Choose Location
+</div>
+
+</header>
+
+<!-- MAIN -->
+
+<div class="locations-layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>Restaurants</h2>
+
+<!-- CARD -->
+
+<div class="location-card">
+
+<h3>ÜSKÜDAR</h3>
+
+<p>Selmani Pak Cd. No:22</p>
+
+<p class="status">
+Open • 11:00AM - 11:00PM
+</p>
+
+<div class="card-buttons">
+
+<a href="menu.html" class="order-btn">
+Order Here
+</a>
+
+<button class="info-btn">
+Info
+</button>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="location-card">
+
+<h3>KADIKÖY</h3>
+
+<p>Moda Cd. No:15</p>
+
+<p class="status">
+Open • 10:00AM - 12:00PM
+</p>
+
+<div class="card-buttons">
+
+<a href="menu.html" class="order-btn">
+Order Here
+</a>
+
+<button class="info-btn">
+Info
+</button>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="location-card">
+
+<h3>ORTAKÖY</h3>
+
+<p>Mecidiye Mahallesi</p>
+
+<p class="status">
+Open • 11:00AM - 01:00AM
+</p>
+
+<div class="card-buttons">
+
+<a href="menu.html" class="order-btn">
+Order Here
+</a>
+
+<button class="info-btn">
+Info
+</button>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+
+<div class="location-card">
+
+<h3>BEYLERBEYİ</h3>
+
+<p>Abdullahağa Cd.</p>
+
+<p class="status">
+Open • 09:00AM - 11:00PM
+</p>
+
+<div class="card-buttons">
+
+<a href="menu.html" class="order-btn">
+Order Here
+</a>
+
+<button class="info-btn">
+Info
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MAP -->
+
+<div class="map-side">
+
+<iframe
+src="https://www.google.com/maps?q=istanbul,turkiye&output=embed">
+</iframe>
+
+</div>
+
+</div>
+
+</body>
+</html>

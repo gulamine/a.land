@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cart - Amine Shawarma</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+}
+
+/* HEADER */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:black;
+    padding:15px 30px;
+}
+
+.logo{
+    font-size:40px;
+    font-weight:bold;
+}
+
+.logo a{
+    text-decoration:none;
+    color:white;
+}
+
+.logo span{
+    color:gold;
+}
+
+.menu{
+    display:flex;
+    align-items:center;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-size:18px;
+}
+
+.menu a:hover{
+    color:gold;
+}
+
+.order-btn{
+    background:gold;
+    color:black;
+    padding:12px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.cart-counter{
+    background:#67b7b5;
+    color:white;
+    padding:12px 18px;
+    border-radius:10px;
+    font-weight:bold;
+    text-decoration:none;
+    display:inline-block;
+}
+
+/* HERO */
+
+.hero{
+    height:250px;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero h1{
+    color:white;
+    font-size:60px;
+}
+
+/* CART */
+
+.cart-section{
+    padding:60px 40px;
+}
+
+.cart-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    max-width:800px;
+    margin:auto;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 0;
+    border-bottom:1px solid #ddd;
+}
+
+.item-name{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.item-price{
+    color:#67b7b5;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.total{
+    margin-top:30px;
+    text-align:right;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.checkout-btn{
+    width:100%;
+    margin-top:30px;
+    padding:18px;
+    background:#67b7b5;
+    color:white;
+    font-size:22px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    text-decoration:none;
+    display:block;
+    text-align:center;
+    box-sizing:border-box;
+}
+
+.checkout-btn:hover{
+    background:black;
+}
+
+/* FOOTER */
+
+.footer{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:40px;
+    margin-top:80px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.header{
+    flex-direction:column;
+    gap:20px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    align-items:center;
+}
+
+.hero h1{
+    font-size:42px;
+}
+
+.cart-item{
+    flex-direction:column;
+    gap:10px;
+}
+
+.total{
+    text-align:center;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<div class="logo">
+<a href="index.html">
+AMINE <span>LAND</span>
+</a>
+</div>
+
+<div class="menu">
+
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="catering.html">Catering</a>
+<a href="contact.html">Contact</a>
+
+</div>
+
+<a href="order-now.html" class="order-btn">
+ORDER NOW
+</a>
+
+<a href="cart.html" class="cart-counter" id="cart-counter">
+🛒 0
+</a>
+
+</div>
+
+<!-- HERO -->
+
+<div class="hero">
+<h1>YOUR CART</h1>
+</div>
+
+<!-- CART -->
+
+<div class="cart-section">
+
+<div class="cart-box" id="cart-box">
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+<h2>Amine Shawarma</h2>
+
+<p>
+Fresh Shawarma & Wraps Everyday
+</p>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const cartBox = document.getElementById("cart-box");
+
+const counter = document.getElementById("cart-counter");
+
+counter.innerHTML = "🛒 " + cart.length;
+
+let total = 0;
+
+cart.forEach(function(item){
+
+const priceNumber =
+parseFloat(item.price.replace("$",""));
+
+total += priceNumber;
+
+cartBox.innerHTML += `
+
+<div class="cart-item">
+
+<div class="item-name">
+${item.name}
+</div>
+
+<div class="item-price">
+${item.price}
+</div>
+
+</div>
+
+`;
+
+});
+
+cartBox.innerHTML += `
+
+<div class="total">
+TOTAL: $${total.toFixed(2)}
+</div>
+
+<a href="checkout.html" class="checkout-btn">
+CHECKOUT
+</a>
+
+`;
+
+</script>
+
+</body>
+</html>
